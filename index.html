@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <!-- Montserrat Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <!-- ApexCharts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.3/apexcharts.min.js"></script>
+
+    <link rel ="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+      <div class="login-card">
+        <div class="logo">
+          <span class="material-icons-outlined">inventory</span> V's EMBASSY
+        </div>
+        <h2>Admin Login</h2>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter your username" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="login-btn">Login</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard-container" id="dashboard">
+      <div class="grid-container">
+        <!-- Header -->
+        <header class="header">
+          <div class="menu-icon" onclick="openSidebar()">
+            <span class="material-icons-outlined">menu</span>
+          </div>
+          <div class="header-left">
+            <span class="material-icons-outlined">dashboard</span>
+            <div class="search-container">
+              <span class="material-icons-outlined search-icon">search</span>
+              <input type="text" class="search-input" placeholder="Search...">
+            </div>
+          </div>
+          <div class="header-right">
+            <span class="material-icons-outlined" id="notificationsBtn">notifications
+              <span class="notification-badge">3</span>
+            </span>
+            <span class="material-icons-outlined">email
+              <span class="notification-badge">5</span>
+            </span>
+            <span class="material-icons-outlined" id="logoutBtn">account_circle</span>
+          </div>
+
+          <!-- Notifications Dropdown -->
+          <div class="notification-dropdown" id="notificationDropdown">
+            <div class="notification-header">
+              <h3>Notifications</h3>
+              <span class="mark-all-read">Mark all as read</span>
+            </div>
+            <div class="notification-list">
+              <div class="notification-item unread">
+                <span class="material-icons-outlined notification-icon">inventory_2</span>
+                <div class="notification-content">
+                  <div class="notification-title">Low Stock Alert</div>
+                  <div class="notification-desc">Smart Watch is running low on stock (12 units left)</div>
+                  <div class="notification-time">10 minutes ago</div>
+                </div>
+                <div class="notification-dot"></div>
+              </div>
+              <div class="notification-item unread">
+                <span class="material-icons-outlined notification-icon">shopping_cart</span>
+                <div class="notification-content">
+                  <div class="notification-title">New Order Received</div>
+                  <div class="notification-desc">Order #ORD-7842 for $450.00</div>
+                  <div class="notification-time">1 hour ago</div>
+                </div>
+                <div class="notification-dot"></div>
+              </div>
+              <div class="notification-item">
+                <span class="material-icons-outlined notification-icon">local_shipping</span>
+                <div class="notification-content">
+                  <div class="notification-title">Shipment Delivered</div>
+                  <div class="notification-desc">Supplier shipment #SH-4521 has been delivered</div>
+                  <div class="notification-time">3 hours ago</div>
+                </div>
+              </div>
+              <div class="notification-item">
+                <span class="material-icons-outlined notification-icon">payment</span>
+                <div class="notification-content">
+                  <div class="notification-title">Payment Received</div>
+                  <div class="notification-desc">Payment of $1,250.00 received from Customer Co.</div>
+                  <div class="notification-time">5 hours ago</div>
+                </div>
+              </div>
+            </div>
+            <div class="notification-footer">
+              <span class="view-all">View All Notifications</span>
+            </div>
+          </div>
+        </header>
+        <!-- End Header -->
+
+        <!-- Sidebar -->
+        <aside id="sidebar">
+          <div class="sidebar-title">
+            <div class="sidebar-brand">
+              <span class="material-icons-outlined">inventory</span> V's Inventory
+            </div>
+            <span class="material-icons-outlined" onclick="closeSidebar()">close</span>
+          </div>
+
+          <ul class="sidebar-list">
+            <li class="sidebar-list-item active" data-page="dashboard-page">
+              <a href="#">
+                <span class="material-icons-outlined">dashboard</span> Dashboard
+              </a>
+            </li>
+            <li class="sidebar-list-item" data-page="products-page">
+              <a href="#">
+                <span class="material-icons-outlined">inventory_2</span> Products
+              </a>
+            </li>
+            <li class="sidebar-list-item" data-page="inventory-page">
+              <a href="#">
+                <span class="material-icons-outlined">fact_check</span> Inventory
+              </a>
+            </li>
+            <li class="sidebar-list-item" data-page="purchase-orders-page">
+              <a href="#">
+                <span class="material-icons-outlined">add_shopping_cart</span> Purchase Orders
+              </a>
+            </li>
+            <li class="sidebar-list-item" data-page="sales-orders-page">
+              <a href="#">
+                <span class="material-icons-outlined">shopping_cart</span> Sales Orders
+              </a>
+            </li>
+            <li class="sidebar-list-item" data-page="reports-page">
+              <a href="#">
+                <span class="material-icons-outlined">poll</span> Reports
+              </a>
+            </li>
+            <li class="sidebar-list-item" data-page="settings-page">
+              <a href="#">
+                <span class="material-icons-outlined">settings</span> Settings
+              </a>
+            </li>
+          </ul>
+        </aside>
+        <!-- End Sidebar -->
+
+        <!-- Main -->
+        <main class="main-container">
+          <!-- Dashboard Page -->
+          <div class="page active" id="dashboard-page">
+            <div class="main-title">
+              <p class="font-weight-bold">DASHBOARD</p>
+              <div>
+                <span class="material-icons-outlined">refresh</span>
+                <span class="material-icons-outlined">filter_list</span>
+              </div>
+            </div>
+
+            <div class="main-cards">
+              <div class="card">
+                <div class="card-inner">
+                  <p class="text-primary">PRODUCTS</p>
+                  <span class="material-icons-outlined text-blue">inventory_2</span> 
+                </div>
+                <span class="text-primary font-weight-bold">249</span>
+              </div>
+
+              <div class="card">
+                <div class="card-inner">
+                  <p class="text-primary">PURCHASE ORDERS</p>
+                  <span class="material-icons-outlined text-gold">add_shopping_cart</span>
+                </div>
+                <span class="text-primary font-weight-bold">83</span>
+              </div>
+
+              <div class="card">
+                <div class="card-inner">
+                  <p class="text-primary">SALES ORDERS</p>
+                  <span class="material-icons-outlined text-green">shopping_cart</span>
+                </div>
+                <span class="text-primary font-weight-bold">79</span>
+              </div>
+
+              <div class="card">
+                <div class="card-inner">
+                  <p class="text-primary">INVENTORY ALERTS</p>
+                  <span class="material-icons-outlined text-red pulse">notification_important</span>
+                </div>
+                <span class="text-primary font-weight-bold">56</span>
+              </div>
+            </div>
+
+            <!--Bigger Card 1  -->
+            <div class="charts">
+              <div class="charts-card">
+                <p class="chart-title">Top 5 Products</p>
+                <div id="bar-chart"></div>
+              </div>
+
+            <!--Bigger Card 2  -->
+              <div class="charts-card">
+                <p class="chart-title">Purchase and Sales Orders</p>
+                <div id="area-chart"></div>
+              </div>
+            </div>
+
+            <!-- recent activities -->
+
+            <div class="charts-card">
+              <p class="chart-title">Recent Activity</p>
+              <div class="activity-list">
+                <div class="activity-item">
+                  <span class="material-icons-outlined activity-icon">inventory_2</span>
+                  <div class="activity-content">
+                    <div class="activity-title">New product added</div>
+                    <div class="activity-desc">"Wireless Earbuds Pro" has been added to inventory</div>
+                    <div class="activity-time">2 hours ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <span class="material-icons-outlined activity-icon">shopping_cart</span>
+                  <div class="activity-content">
+                    <div class="activity-title">Order shipped</div>
+                    <div class="activity-desc">Order #ORD-7831 has been shipped to customer</div>
+                    <div class="activity-time">5 hours ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <span class="material-icons-outlined activity-icon">local_shipping</span>
+                  <div class="activity-content">
+                    <div class="activity-title">Supplier delivery</div>
+                    <div class="activity-desc">Received 50 units of "Smart Watch" from TechSuppliers Inc.</div>
+                    <div class="activity-time">Yesterday</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Products Page -->
+          <div class="page" id="products-page">
+            <div class="main-title">
+              <p class="font-weight-bold">PRODUCTS</p>
+              <button class="login-btn" style="width: auto; padding: 8px 15px;">
+                <span class="material-icons-outlined" style="font-size: 18px;">add</span>
+                Add Product
+              </button>
+            </div>
+            
+            <table class="products-table">
+              <thead>
+                <tr>
+                  <th>Product Name</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Wireless Headphones</td>
+                  <td>Electronics</td>
+                  <td>rs.1229.99</td>
+                  <td>45</td>
+                  <td><span class="status-badge status-in-stock">In Stock</span></td>
+                  <td>
+                    <span class="material-icons-outlined" style="color: var(--primary-gold); cursor: pointer;">edit</span>
+                    <span class="material-icons-outlined" style="color: #cc3c43; cursor: pointer; margin-left: 10px;">delete</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Smart Watch</td>
+                  <td>Electronics</td>
+                  <td>rs.1999.99</td>
+                  <td>12</td>
+                  <td><span class="status-badge status-low-stock">Low Stock</span></td>
+                  <td>
+                    <span class="material-icons-outlined" style="color: var(--primary-gold); cursor: pointer;">edit</span>
+                    <span class="material-icons-outlined" style="color: #cc3c43; cursor: pointer; margin-left: 10px;">delete</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Bluetooth Speaker</td>
+                  <td>Electronics</td>
+                  <td>rs.779.99</td>
+                  <td>0</td>
+                  <td><span class="status-badge status-out-of-stock">Out of Stock</span></td>
+                  <td>
+                    <span class="material-icons-outlined" style="color: var(--primary-gold); cursor: pointer;">edit</span>
+                    <span class="material-icons-outlined" style="color: #cc3c43; cursor: pointer; margin-left: 10px;">delete</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Gaming Mouse</td>
+                  <td>Electronics</td>
+                  <td>rs.449.99</td>
+                  <td>67</td>
+                  <td><span class="status-badge status-in-stock">In Stock</span></td>
+                  <td>
+                    <span class="material-icons-outlined" style="color: var(--primary-gold); cursor: pointer;">edit</span>
+                    <span class="material-icons-outlined" style="color: #cc3c43; cursor: pointer; margin-left: 10px;">delete</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Mechanical Keyboard</td>
+                  <td>Electronics</td>
+                  <td>rs.89.99</td>
+                  <td>23</td>
+                  <td><span class="status-badge status-in-stock">In Stock</span></td>
+                  <td>
+                    <span class="material-icons-outlined" style="color: var(--primary-gold); cursor: pointer;">edit</span>
+                    <span class="material-icons-outlined" style="color: #cc3c43; cursor: pointer; margin-left: 10px;">delete</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Inventory Page -->
+          <div class="page" id="inventory-page">
+            <div class="main-title">
+              <p class="font-weight-bold">INVENTORY</p>
+            </div>
+            <p>Inventory management content will appear here.</p>
+          </div>
+
+          <!-- Purchase Orders Page -->
+          <div class="page" id="purchase-orders-page">
+            <div class="main-title">
+              <p class="font-weight-bold">PURCHASE ORDERS</p>
+            </div>
+            <p>Purchase orders content will appear here.</p>
+          </div>
+
+          <!-- Sales Orders Page -->
+          <div class="page" id="sales-orders-page">
+            <div class="main-title">
+              <p class="font-weight-bold">SALES ORDERS</p>
+            </div>
+            <p>Sales orders content will appear here.</p>
+          </div>
+
+          <!-- Reports Page -->
+          <div class="page" id="reports-page">
+            <div class="main-title">
+              <p class="font-weight-bold">REPORTS</p>
+            </div>
+            <p>Reports content will appear here.</p>
+          </div>
+
+          <!-- Settings Page -->
+          <div class="page" id="settings-page">
+            <div class="main-title">
+              <p class="font-weight-bold">SETTINGS</p>
+            </div>
+            <p>Settings content will appear here.</p>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
